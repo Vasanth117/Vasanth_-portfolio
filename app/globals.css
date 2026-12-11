@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --void: #070707;
+  --ink: #141414;
+  --card: #171717;
+  --paper: #f5f5f5;
+  --mute: #a3a3a3;
+  --line: rgba(255, 255, 255, 0.16);
+  --ring: rgba(255, 255, 255, 0.4);
+  --blob: #1c1c1c;
+  --glow: rgba(255, 255, 255, 0.1);
+  --mesh: #f2f2f2;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --background: var(--void);
+  --foreground: var(--paper);
+  --beam: 0deg;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --void: #f4f4f2;
+  --ink: #ffffff;
+  --card: #ffffff;
+  --paper: #141414;
+  --mute: #5c5c5c;
+  --line: rgba(20, 20, 20, 0.14);
+  --ring: rgba(20, 20, 20, 0.38);
+  --blob: #e7e7e4;
+  --glow: rgba(20, 20, 20, 0.07);
+  --mesh: #1a1a1a;
+  --shadow: rgba(20, 20, 20, 0.14);
+  --background: var(--void);
+  --foreground: var(--paper);
 }
 
 @theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), ui-sans-serif, sans-serif;
+  --color-void: var(--void);
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-paper: var(--paper);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-blob: var(--blob);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  background: var(--void);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--paper);
+  color: var(--void);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.theme-ring {
+  border-color: var(--ring);
+}
+
+.theme-glow {
+  background: radial-gradient(circle, var(--glow), transparent 68%);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes beam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.orbit-spin {
+  animation: orbit 48s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbit 48s linear infinite reverse;
+}
+
+.ring-spin {
+  animation: orbit 16s linear infinite;
+}
+
+.ring-spin-reverse {
+  animation: orbit 22s linear infinite reverse;
+}
+
+@keyframes field-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, -36px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.field-drift {
+  animation: field-drift 18s ease-in-out infinite;
+}
+
+.field-drift-slow {
+  animation: field-drift 26s ease-in-out infinite reverse;
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.card-float {
+  animation: card-float 7s ease-in-out infinite;
+}
+
+.card-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-12deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+}
+
+.card-sheen {
+  animation: card-sheen 6.5s ease-in-out infinite;
+}
+
+.beam-spin {
+  animation: beam 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .orbit-spin,
+  .orbit-spin-reverse,
+  .ring-spin,
+  .ring-spin-reverse,
+  .beam-spin,
+  .field-drift,
+  .field-drift-slow,
+  .card-float,
+  .card-sheen {
+    animation: none;
+  }
 }
