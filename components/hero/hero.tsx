@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -8,8 +7,6 @@ import { profile } from "@/content/site";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { ShimmerButton } from "@/components/magic/shimmer-button";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
-
-const HeroScene = dynamic(() => import("./hero-scene"), { ssr: false });
 
 const socials = [
   { href: profile.github, label: "GitHub", icon: GitHubIcon, external: true },
@@ -54,13 +51,7 @@ export function Hero() {
         <div className="theme-ring ring-spin absolute -left-24 top-8 size-[420px] rounded-full border border-dashed" />
         <div className="theme-ring ring-spin-reverse absolute -right-10 -bottom-16 size-[340px] rounded-full border border-dashed" />
       </div>
-      {!reduced ? (
-        <div className="pointer-events-none absolute top-16 right-0 bottom-4 z-0 hidden w-[44vw] xl:block">
-          <HeroScene />
-        </div>
-      ) : null}
-
-      <div className="relative z-20 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[auto_minmax(240px,360px)_minmax(280px,1fr)] lg:gap-8 xl:mx-0 xl:max-w-[52vw] xl:grid-cols-[auto_minmax(200px,280px)_minmax(220px,1fr)] xl:gap-6">
+      <div className="relative z-20 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[auto_minmax(240px,360px)_minmax(280px,1fr)] lg:gap-8">
         <div data-rise className="relative z-20 order-2 hidden flex-row items-center gap-4 lg:order-none lg:flex">
           <p className="font-display text-[11px] tracking-[0.32em] text-mute uppercase [writing-mode:vertical-rl] rotate-180">
             {profile.roleLine}
@@ -81,7 +72,7 @@ export function Hero() {
           <p className="overflow-hidden font-display text-5xl text-mute sm:text-6xl">
             <SplitText text={profile.firstName} />
           </p>
-          <h1 className="overflow-hidden font-display text-7xl leading-[0.9] tracking-wide text-paper uppercase sm:text-8xl xl:text-7xl">
+          <h1 className="overflow-hidden font-display text-7xl leading-[0.9] tracking-wide text-paper uppercase sm:text-8xl">
             <SplitText text={profile.lastName} />
           </h1>
           <span data-rise className="mt-5 block h-px w-16 origin-left bg-paper/80" />
