@@ -29,6 +29,8 @@ export function Navbar() {
     setOpen(false);
   }, [pathname]);
 
+  if (pathname === "/") return null;
+
   return (
     <header
       className={cn(
@@ -61,7 +63,7 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "shrink-0 text-[12px] transition-colors",
-                  active ? "text-paper" : "text-mute hover:text-paper",
+                  active ? "text-accent" : "text-mute hover:text-paper",
                 )}
               >
                 {item.label}
@@ -73,8 +75,8 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href="/contact"
-            className="hidden shrink-0 rounded-full border border-line bg-ink px-4 py-2 text-sm text-paper transition hover:bg-paper/10 xl:inline-flex"
+            href="/#contact"
+            className="hidden shrink-0 rounded-full border border-accent bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:brightness-110 xl:inline-flex"
           >
             {profile.cta}
           </Link>
@@ -107,7 +109,7 @@ export function Navbar() {
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "block rounded-xl px-3 py-2.5 text-sm",
-                      active ? "bg-paper/10 text-paper" : "text-mute",
+                      active ? "bg-accent/15 text-accent" : "text-mute",
                     )}
                   >
                     {item.label}

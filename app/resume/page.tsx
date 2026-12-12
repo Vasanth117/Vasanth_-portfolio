@@ -12,12 +12,12 @@ export const metadata: Metadata = { title: "Resume" };
 
 export default function ResumePage() {
   return (
-    <main className="px-5 pt-28 pb-16 md:px-8">
-      <article className="mx-auto max-w-3xl rounded-[28px] border border-line bg-[#f5f5f5] p-8 text-[#121212] md:p-12 print:border-0 print:p-0">
+    <main className="px-6 py-12 md:px-14 md:py-16">
+      <article className="mx-auto max-w-3xl bg-[#f1efed] text-[#151515] print:p-0">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs tracking-[0.2em] uppercase text-[#121212]/60">{profile.role}</p>
-            <h1 className="font-display text-5xl uppercase">{fullName()}</h1>
+            <h1 className="text-[clamp(2.6rem,6vw,4.5rem)] font-light tracking-[-0.05em]">{fullName()}</h1>
           </div>
           <ResumePrint />
         </div>
@@ -75,7 +75,7 @@ export default function ResumePage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8 border-t border-[#121212]/15 pt-4">
-      <h2 className="font-display text-xl uppercase">{title}</h2>
+      <h2 className="text-[22px] font-medium tracking-[-0.03em]">{title}</h2>
       {children}
     </section>
   );

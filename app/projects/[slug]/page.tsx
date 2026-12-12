@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/site";
-import { ProjectArt } from "@/components/sections/project-art";
 
 export const instant = false;
 
@@ -29,85 +28,61 @@ export default async function ProjectPage({
   const index = projects.findIndex((item) => item.slug === slug);
   const project = projects[index];
   if (!project) notFound();
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <main className="px-5 pt-32 pb-20 md:px-8">
-      <article className="mx-auto max-w-6xl">
-        <p className="font-display text-sm tracking-[0.22em] text-mute uppercase">.../ Project ...</p>
-        <div className="mt-6 grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <ProjectArt name={project.name} index={index} />
-          <div>
-            <h1 className="font-display text-5xl uppercase tracking-wide md:text-6xl">{project.name}</h1>
-            <p className="mt-4 text-[15px] leading-7 text-mute">{project.overview}</p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-line px-4 py-2 hover:bg-paper/10"
-              >
-                GitHub
-              </a>
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-paper px-4 py-2 text-ink"
-              >
-                Live demonstration
-              </a>
+    <main className="px-6 py-12 md:px-14 md:py-16">
+      <article className="mx-auto max-w-[1440px]">
+        <p className="text-[16px] text-[#151515]/50">Selected work</p>
+        <h1 className="mt-4 text-[clamp(3rem,8vw,7rem)] leading-[0.95] font-light tracking-[-0.05em]">{project.name}</h1>
+        <p className="mt-6 max-w-2xl text-[clamp(1.1rem,1.8vw,1.65rem)] leading-[1.35] font-medium">{project.overview}</p>
+        <div className="mt-8 flex flex-wrap gap-6 text-[16px] font-medium">
+          <a href={project.github} target="_blank" rel="noreferrer">
+            GitHub ↑
+          </a>
+          <a href={project.live} target="_blank" rel="noreferrer">
+            Live website ↑
+          </a>
+        </div>
+
+        <dl className="mt-12 max-w-xl">
+          {[
+            ["Role", project.stack.join(", ")],
+            ["Problem", project.problem],
+            ["Solution", project.solution],
+          ].map(([label, value]) => (
+            <div key={label} className="grid gap-2 border-t border-[#151515]/15 py-4 md:grid-cols-[140px_1fr]">
+              <dt className="text-[14px] text-[#151515]/50">{label}</dt>
+              <dd className="text-[16px] leading-7">{value}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
-          <section>
-            <h2 className="font-display text-2xl uppercase">Problem</h2>
-            <p className="mt-3 text-sm leading-7 text-mute">{project.problem}</p>
-          </section>
-          <section>
-            <h2 className="font-display text-2xl uppercase">Solution</h2>
-            <p className="mt-3 text-sm leading-7 text-mute">{project.solution}</p>
-          </section>
-        </div>
-
-        <section className="mt-12">
-          <h2 className="font-display text-2xl uppercase">Architecture</h2>
-          <ol className="mt-4 grid gap-3 md:grid-cols-3">
+        <section className="mt-12 border-t border-[#151515]/15 pt-8">
+          <h2 className="text-[22px] font-medium tracking-[-0.03em]">Architecture</h2>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3">
             {project.architecture.map((layer, layerIndex) => (
-              <li key={layer} className="rounded-2xl border border-line bg-card p-5">
-                <p className="text-xs tracking-[0.16em] text-mute uppercase">0{layerIndex + 1}</p>
-                <p className="mt-2 text-lg">{layer}</p>
+              <li key={layer} className="border-t border-[#151515]/15 pt-4">
+                <p className="text-[13px] tracking-[0.12em] text-[#151515]/45">0{layerIndex + 1}</p>
+                <p className="mt-2 text-[18px] font-medium">{layer}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-2xl uppercase">Technology stack</h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <li key={item} className="rounded-full border border-line px-4 py-2 text-sm text-mute">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="font-display text-2xl uppercase">Key features</h2>
-          <ul className="mt-4 grid gap-2 text-sm">
+        <section className="mt-12 border-t border-[#151515]/15 pt-8">
+          <h2 className="text-[22px] font-medium tracking-[-0.03em]">Features</h2>
+          <ul className="mt-4 grid gap-2 text-[16px] leading-7 text-[#151515]/75">
             {project.features.map((feature) => (
-              <li key={feature} className="rounded-2xl border border-line px-4 py-3">
-                {feature}
-              </li>
+              <li key={feature}>{feature}</li>
             ))}
           </ul>
         </section>
 
-        <Link href="/projects" className="mt-12 inline-flex text-sm text-mute hover:text-paper">
-          ← All projects
-        </Link>
+        <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-[#151515]/15 pt-8 text-[18px] font-medium">
+          <Link href="/#projects">← All projects</Link>
+          <Link href={`/projects/${next.slug}`}>Next project ↑</Link>
+        </div>
       </article>
     </main>
   );

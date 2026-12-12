@@ -1,5 +1,4 @@
 import { achievements } from "@/content/site";
-import { SpotlightCard } from "@/components/bits/spotlight-card";
 import { Heading, Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -8,21 +7,18 @@ export function Achievements() {
     <Section id="achievements" label="Achievements">
       <Reveal>
         <Heading title="Achievements" />
-        <p className="max-w-2xl text-sm leading-7 text-mute">
-          Hackathons, the entrepreneurship challenge, college roles, competitions, and events you organized.
-        </p>
       </Reveal>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {achievements.map((item, index) => (
+      <div className="mt-10">
+        {achievements.map((item) => (
           <Reveal key={item.title}>
-            <SpotlightCard className="h-full p-6" delay={index * 0.4}>
-              <p className="text-xs tracking-[0.16em] text-mute uppercase">{item.category}</p>
-              <div className="mt-3 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-2xl uppercase tracking-wide">{item.title}</h3>
-                <p className="text-sm text-mute">{item.year}</p>
+            <article className="grid gap-2 border-t border-[#151515]/15 py-7 md:grid-cols-[minmax(0,0.28fr)_minmax(0,1fr)_auto] md:items-baseline">
+              <p className="text-[14px] text-[#151515]/50">{item.category}</p>
+              <div>
+                <h3 className="text-[22px] font-medium tracking-[-0.03em]">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-[#151515]/70">{item.detail}</p>
               </div>
-              <p className="mt-3 text-sm leading-6 text-mute">{item.detail}</p>
-            </SpotlightCard>
+              <p className="text-[16px] text-[#151515]/50 md:text-right">{item.year}</p>
+            </article>
           </Reveal>
         ))}
       </div>

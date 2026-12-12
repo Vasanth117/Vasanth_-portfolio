@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { Nunito, Oswald } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import { fullName, profile } from "@/content/site";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
-import { SiteAtmosphere } from "@/components/motion/site-atmosphere";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteFrame } from "@/components/layout/site-frame";
+import { SiteHeader } from "@/components/layout/site-header";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import "devicon/devicon.min.css";
 import "./globals.css";
 
-const nunito = Nunito({
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-nunito",
-});
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  variable: "--font-oswald",
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-grotesk",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -27,27 +25,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${oswald.variable} h-full antialiased`} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body className="min-h-full bg-transparent text-paper">
-        <div className="pointer-events-none fixed inset-0 -z-20 bg-void" />
-        <SiteAtmosphere />
+    <html lang="en" className={`${grotesk.variable} h-full antialiased`}>
+      <body className="min-h-full bg-[#f1efed] text-[#151515] [@media(pointer:fine)]:cursor-none">
+        <SiteFrame />
         <SmoothScroll>
           <a
             href="#content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#151515] focus:px-4 focus:py-2 focus:text-[#f1efed]"
           >
             Skip to content
           </a>
-          <Navbar />
-          <div id="content">{children}</div>
-          <Footer />
+          <SiteHeader />
+          <div id="content" className="relative z-10">
+            {children}
+          </div>
+          <SiteFooter />
         </SmoothScroll>
       </body>
     </html>

@@ -12,14 +12,9 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section
-      id={id}
-      className={cn("relative scroll-mt-28 px-5 py-16 md:px-8 md:py-24", className)}
-    >
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-8 font-display text-sm tracking-[0.22em] text-mute uppercase">
-          .../ {label} ...
-        </p>
+    <section id={id} className={cn("relative z-10 scroll-mt-24 px-6 py-16 md:px-14 md:py-24", className)}>
+      <div className="mx-auto max-w-[1440px]">
+        <p className="sr-only">{label}</p>
         {children}
       </div>
     </section>
@@ -34,17 +29,13 @@ export function Heading({
   align?: "left" | "right";
 }) {
   return (
-    <div className={cn("relative mb-12", align === "right" && "text-right")}>
-      <div
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute -top-5 size-28 rounded-full bg-blob",
-          align === "right" ? "-right-2" : "-left-4",
-        )}
-      />
-      <h2 className="relative font-display text-5xl uppercase tracking-wide text-paper md:text-6xl">
-        {title}
-      </h2>
-    </div>
+    <h2
+      className={cn(
+        "text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.95] font-light tracking-[-0.05em]",
+        align === "right" && "text-right",
+      )}
+    >
+      {title}
+    </h2>
   );
 }

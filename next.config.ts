@@ -1,7 +1,25 @@
 import type { NextConfig } from "next";
 
+const sectionRoutes = [
+  "about",
+  "experience",
+  "skills",
+  "projects",
+  "research",
+  "achievements",
+  "certifications",
+  "notes",
+  "contact",
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return sectionRoutes.map((section) => ({
+      source: `/${section}`,
+      destination: `/#${section}`,
+      permanent: false,
+    }));
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

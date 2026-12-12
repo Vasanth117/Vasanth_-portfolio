@@ -19,7 +19,7 @@ export function ShimmerButton({
     <Link
       href={href}
       className={cn(
-        "group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-white/15 bg-ink px-5 py-2.5 text-sm text-paper",
+        "group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-on-accent",
         className,
       )}
     >

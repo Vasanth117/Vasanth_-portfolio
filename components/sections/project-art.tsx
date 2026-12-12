@@ -1,7 +1,7 @@
 const washes = [
-  "radial-gradient(circle at 20% 20%, rgba(245,245,245,0.18), transparent 42%), linear-gradient(160deg, #1a1a1a, #0c0c0c)",
-  "radial-gradient(circle at 80% 30%, rgba(166,166,166,0.28), transparent 40%), linear-gradient(200deg, #141414, #090909)",
-  "radial-gradient(circle at 40% 80%, rgba(245,245,245,0.12), transparent 46%), linear-gradient(180deg, #181818, #0a0a0a)",
+  "radial-gradient(circle at 20% 20%, rgba(234,170,0,0.35), transparent 42%), linear-gradient(160deg, #4a1844, #2a0a26)",
+  "radial-gradient(circle at 80% 30%, rgba(221,227,232,0.28), transparent 40%), linear-gradient(200deg, #3a0f34, #1c0819)",
+  "radial-gradient(circle at 40% 80%, rgba(234,170,0,0.22), transparent 46%), linear-gradient(180deg, #5a2052, #2a0a26)",
 ];
 
 export function ProjectArt({ name, index }: { name: string; index: number }) {

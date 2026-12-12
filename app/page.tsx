@@ -16,7 +16,7 @@ export default function HomePage() {
       <About />
       <Experience />
       <Skills />
-      <Projects layout="carousel" />
+      <Projects />
       <Research />
       <Achievements />
       <Certifications />

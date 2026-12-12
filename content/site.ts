@@ -4,24 +4,26 @@
  */
 
 export const profile = {
-  firstName: "Your",
-  lastName: "Name",
-  monogram: "YN",
-  role: "Full-stack Developer",
-  roleLine: "Full Stack",
-  roleWord: "Developer",
+  firstName: "Vasanth",
+  lastName: "",
+  monogram: "V",
+  role: "Software & Infrastructure Engineer",
+  roleLine: "Software &",
+  roleWord: "Infrastructure",
   summary:
-    "Short career summary goes here. Two or three lines on what you build, who you build it for, and the kind of problems you like to own.",
-  statement:
-    "A line about how you work: clean interfaces, reliable systems, and code that another engineer can pick up without a tour.",
-  quote: "Add a short line you actually want visitors to remember.",
+    "I design backend architectures, orchestrate infrastructure, and engineer automated workflows while exploring AI to transform complex systems into reliable and scalable technology.",
+  /** Hero display lines — edit `summary` only for the paragraph; these stay fixed unless you change them on purpose. */
+  heroHeadlineBold: "Nothing scales",
+  heroHeadlineLight: "by accident.",
+  statement: "Nothing scales by accident.",
+  quote: "Everything begins with engineering.",
   objective:
     "Career objective goes here. Say what you want the next role, lab, or product to look like.",
   email: "you@email.com",
   phone: "+00 00000 00000",
   github: "https://github.com/",
   linkedin: "https://www.linkedin.com/",
-  location: "City, Country",
+  location: "Pollachi",
   nationality: "Add nationality",
   languages: "Languages you speak",
   availability: "Open to opportunities",
@@ -32,16 +34,22 @@ export const profile = {
 };
 
 export const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/experience", label: "Work" },
-  { href: "/skills", label: "Skills" },
-  { href: "/projects", label: "Projects" },
-  { href: "/research", label: "Research" },
-  { href: "/achievements", label: "Awards" },
-  { href: "/certifications", label: "Certificates" },
-  { href: "/notes", label: "Notes" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Work" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#research", label: "Research" },
+  { href: "/#achievements", label: "Awards" },
+  { href: "/#certifications", label: "Certificates" },
+  { href: "/#notes", label: "Notes" },
+  { href: "/#contact", label: "Contact" },
+] as const;
+
+export const primaryNav = [
+  navigation[0],
+  navigation[1],
+  navigation[3],
+  navigation[8],
 ] as const;
 
 export const stats = [
@@ -92,6 +100,68 @@ export const interests = [
   "Applied AI",
   "Technical writing",
   "Open source",
+];
+
+export const aboutStory = {
+  kicker: "01 / Who I am",
+  headline: ["I don't just", "build applications."],
+  status: ["Profile", "Active"],
+  curiosityLabel: "The curiosity",
+  curiosityTitle: "I want to understand what happens beneath the surface.",
+  paragraphs: [
+    "I started with software development. Over time, my curiosity expanded beyond writing code into understanding how applications communicate, how data moves, how infrastructure operates, and what makes systems reliable.",
+    "From building backend architectures and developing full-stack applications to automating deployments, exploring cloud infrastructure, and experimenting with artificial intelligence, I enjoy understanding the engineering behind every layer.",
+    "I don't just want to make things work. I want to understand how they work, optimize how they perform, and discover what happens when things break.",
+  ],
+  questionsLabel: "Questions I keep near",
+  questions: [
+    "What happens between an API request and its response?",
+    "How do distributed services communicate reliably?",
+    "What makes an application survive real-world traffic?",
+    "How does code transform into a production-ready system?",
+    "How can artificial intelligence make software smarter?",
+  ],
+  profileLabel: "Engineer_profile",
+  profileMeta: "Readonly / 2026",
+  fields: [
+    { label: "Name", value: "Vasanth M" },
+    { label: "Role", value: "Backend & Infrastructure Engineer" },
+    { label: "Mode", value: "Building / Experimenting / Learning" },
+  ],
+  stackLabel: "Stack / Active tools",
+  footnote: "Simple language / Deep questions",
+};
+
+export type TechItem = {
+  name: string;
+  icon?: string;
+  mark?: "wireshark" | "grafana";
+};
+
+export const technologies: TechItem[] = [
+  { name: "C++", icon: "devicon-cplusplus-plain" },
+  { name: "Python", icon: "devicon-python-plain" },
+  { name: "Java", icon: "devicon-java-plain" },
+  { name: "JavaScript", icon: "devicon-javascript-plain" },
+  { name: "FastAPI", icon: "devicon-fastapi-plain" },
+  { name: "Node.js", icon: "devicon-nodejs-plain" },
+  { name: "Express", icon: "devicon-express-original" },
+  { name: "React", icon: "devicon-react-original" },
+  { name: "HTML5", icon: "devicon-html5-plain" },
+  { name: "CSS3", icon: "devicon-css3-plain" },
+  { name: "MongoDB", icon: "devicon-mongodb-plain" },
+  { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+  { name: "MySQL", icon: "devicon-mysql-plain" },
+  { name: "Firebase", icon: "devicon-firebase-plain" },
+  { name: "AWS", icon: "devicon-amazonwebservices-plain" },
+  { name: "Linux", icon: "devicon-linux-plain" },
+  { name: "Docker", icon: "devicon-docker-plain" },
+  { name: "Kubernetes", icon: "devicon-kubernetes-plain" },
+  { name: "Apache Airflow", icon: "devicon-apacheairflow-plain" },
+  { name: "RabbitMQ", icon: "devicon-rabbitmq-plain" },
+  { name: "Prometheus", icon: "devicon-prometheus-line" },
+  { name: "Grafana", icon: "devicon-grafana-plain", mark: "grafana" },
+  { name: "Wireshark", mark: "wireshark" },
 ];
 
 export type ExperienceItem = {
@@ -474,5 +544,5 @@ export const notes: Note[] = [
 ];
 
 export function fullName() {
-  return `${profile.firstName} ${profile.lastName}`;
+  return [profile.firstName, profile.lastName].filter(Boolean).join(" ");
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Particles, ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
+import { usePathname } from "next/navigation";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { useTheme } from "@/components/theme/use-theme";
 
@@ -15,7 +16,7 @@ function dustOptions(light: boolean): ISourceOptions {
     detectRetina: true,
     particles: {
       number: { value: 72 },
-      color: { value: light ? "#1a1a1a" : "#f4f4f4" },
+      color: { value: light ? "#3A0F34" : "#DDE3E8" },
       opacity: { value: { min: 0.35, max: 0.8 } },
       size: { value: { min: 1.1, max: 2.6 } },
       move: {
@@ -26,7 +27,7 @@ function dustOptions(light: boolean): ISourceOptions {
       },
       links: {
         enable: true,
-        color: light ? "#2a2a2a" : "#d8d8d8",
+        color: "#EAAA00",
         opacity: light ? 0.28 : 0.32,
         distance: 140,
         width: 1,
@@ -40,6 +41,7 @@ async function initEngine(engine: Parameters<typeof loadSlim>[0]) {
 }
 
 export function SiteAtmosphere() {
+  const pathname = usePathname();
   const reduced = useReducedMotion();
   const theme = useTheme();
   const [ready, setReady] = useState(false);
@@ -47,6 +49,8 @@ export function SiteAtmosphere() {
   useEffect(() => {
     setReady(true);
   }, []);
+
+  if (pathname === "/") return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
