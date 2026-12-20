@@ -15,8 +15,9 @@ function isActive(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const open = openPathname === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,10 +25,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   if (pathname === "/") return null;
 
@@ -86,7 +83,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpenPathname((value) => (value === pathname ? null : pathname))}
           >
             <span className="flex w-4 flex-col gap-1">
               <span className="h-px w-full bg-paper" />
@@ -107,6 +104,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
+                    onClick={() => setOpenPathname(null)}
                     className={cn(
                       "block rounded-xl px-3 py-2.5 text-sm",
                       active ? "bg-accent/15 text-accent" : "text-mute",

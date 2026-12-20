@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Particles, ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
@@ -40,15 +40,17 @@ async function initEngine(engine: Parameters<typeof loadSlim>[0]) {
   await loadSlim(engine);
 }
 
+const emptySubscribe = () => () => {};
+
 export function SiteAtmosphere() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const theme = useTheme();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
+  const ready = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   if (pathname === "/") return null;
 

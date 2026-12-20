@@ -161,9 +161,41 @@ button:focus-visible {
   animation: about-pulse 1.8s ease-in-out infinite;
 }
 
-.tech-card i {
+.tech-card i,
+.id-tools i {
   color: #151515 !important;
   filter: grayscale(1) brightness(0);
+}
+
+@keyframes id-tools-marquee {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.id-tools-track {
+  animation: id-tools-marquee 22s linear infinite;
+}
+
+.id-badge:hover .id-tools-track {
+  animation-play-state: paused;
+}
+
+@keyframes intern-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.intern-progress {
+  width: 0%;
+  animation: intern-progress 5.6s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -181,7 +213,9 @@ button:focus-visible {
     opacity: 1 !important;
   }
 
-  .about-pulse {
+  .about-pulse,
+  .id-tools-track,
+  .intern-progress {
     animation: none;
   }
 }

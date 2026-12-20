@@ -3,7 +3,7 @@ import { projects } from "@/content/site";
 import { Heading, Section } from "@/components/layout/section";
 import { Reveal } from "@/components/motion/reveal";
 
-export function Projects({ layout: _layout = "grid" }: { layout?: "grid" | "carousel" }) {
+export function Projects() {
   return (
     <Section id="projects" label="Projects">
       <Reveal>

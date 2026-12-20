@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Particles, ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
@@ -35,12 +35,14 @@ async function initEngine(engine: Parameters<typeof loadSlim>[0]) {
   await loadSlim(engine);
 }
 
-export default function HeroDust() {
-  const [ready, setReady] = useState(false);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setReady(true);
-  }, []);
+export default function HeroDust() {
+  const ready = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   if (!ready) return null;
 

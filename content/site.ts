@@ -171,6 +171,9 @@ export type ExperienceItem = {
   company: string;
   location: string;
   role: string;
+  latest?: boolean;
+  certificateHref?: string;
+  certificateSrc?: string;
   /** Optional file in /public, for example "/logos/company.svg". */
   logoSrc?: string;
   responsibilities: string[];
@@ -181,53 +184,59 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    start: "Jan 2024",
-    end: "Present",
-    duration: "Current role",
-    company: "Company Name",
-    location: "City",
-    role: "Role title",
+    start: "Aug 2026",
+    end: "Oct 2026",
+    duration: "3 months",
+    company: "Habsy Technologies",
+    location: "Coimbatore",
+    role: "Backend Developer Intern",
+    latest: true,
+    certificateHref: "https://drive.google.com/drive/folders/1klr-CLI883d58QfIHJxKzpTtc0ExoDSJ",
+    certificateSrc: "/certificates/habsy.jpg",
     responsibilities: [
-      "What you own day to day.",
-      "Who you work with, and what you ship.",
-      "A third responsibility, specific enough to be useful.",
+      "Developed backend features and REST APIs for a medical records management application.",
+      "Implemented prescription reminders, temporary doctor sharing, health timeline filters and document management.",
+      "Worked on MongoDB indexing, Typesense search, Celery background tasks and API performance optimization.",
     ],
-    contributions: [
-      "A system, feature, or platform you shaped.",
-      "A technical decision and why it held up.",
-    ],
-    technologies: ["TypeScript", "React", "Node.js", "PostgreSQL"],
-    accomplishments: [
-      "A result you can quantify once you add the real number.",
-      "Something you led, mentored, or unblocked.",
-    ],
+    contributions: [],
+    technologies: ["Python", "Flask", "MongoDB", "Celery", "RabbitMQ", "Typesense", "REST APIs"],
+    accomplishments: [],
   },
   {
-    start: "Jun 2022",
-    end: "Dec 2023",
-    duration: "1 year 7 months",
-    company: "Earlier Company",
-    location: "City",
-    role: "Previous role",
+    start: "Dec 2025",
+    end: "Dec 2025",
+    duration: "1 month",
+    company: "Aptitude Guru Hem",
+    location: "Coimbatore",
+    role: "MERN Stack Intern",
+    certificateHref: "https://drive.google.com/drive/folders/1pWtDhcKZHbjM2eRD5jA8mO975aeasJZN",
+    certificateSrc: "/certificates/aptitude.jpg",
     responsibilities: [
-      "Scope of the previous role.",
-      "The kind of products you worked on.",
+      "Completed a MERN Stack internship with a capstone project.",
+      "Gained hands-on exposure to full-stack application development.",
+      "Practiced building web applications using the MERN technology stack.",
     ],
-    contributions: ["A migration, platform, or feature worth naming."],
-    technologies: ["JavaScript", "APIs", "Cloud"],
-    accomplishments: ["An outcome from that chapter."],
+    contributions: [],
+    technologies: ["MongoDB", "Express.js", "React.js", "Node.js"],
+    accomplishments: [],
   },
   {
-    start: "Aug 2020",
-    end: "May 2022",
-    duration: "1 year 10 months",
-    company: "First Company",
-    location: "City",
-    role: "Starting role",
-    responsibilities: ["How this role started your practice."],
-    contributions: ["The first system you were trusted with."],
-    technologies: ["HTML", "CSS", "JavaScript", "SQL"],
-    accomplishments: ["What you left better than you found it."],
+    start: "Jun 2025",
+    end: "Aug 2025",
+    duration: "3 months",
+    company: "RudraFusion Private Limited",
+    location: "Vijayawada",
+    role: "Full Stack Development Intern",
+    certificateHref: "https://drive.google.com/drive/folders/1pWtDhcKZHbjM2eRD5jA8mO975aeasJZN",
+    certificateSrc: "/certificates/rudrafusion.jpg",
+    responsibilities: [
+      "Completed an internship focused on full-stack web development.",
+      "Gained practical exposure to frontend and backend development concepts.",
+      "Strengthened web development skills through internship assignments.",
+    ],
+    contributions: [],
+    technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
+    accomplishments: [],
   },
 ];
 

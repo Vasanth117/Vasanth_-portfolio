@@ -21,12 +21,21 @@ export const metadata: Metadata = {
     template: `%s · ${fullName()}`,
   },
   description: profile.summary,
+  formatDetection: {
+    telephone: false,
+    date: false,
+    email: false,
+    address: false,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#f1efed] text-[#151515] [@media(pointer:fine)]:cursor-none">
+    <html lang="en" className={`${grotesk.variable} h-full antialiased`} suppressHydrationWarning>
+      <body
+        className="min-h-full bg-[#f1efed] text-[#151515] [@media(pointer:fine)]:cursor-none"
+        suppressHydrationWarning
+      >
         <SiteFrame />
         <SmoothScroll>
           <a

@@ -55,9 +55,7 @@ export function Hero() {
             className={`hero-line flex items-center gap-[0.1em] font-light text-[#151515] md:pl-[8%] ${display}`}
             style={{ animationDelay: "1.05s" }}
           >
-            <span className="mt-[0.02em] shrink-0 text-[0.72em] leading-none" aria-hidden>
-              ✳
-            </span>
+            <HeroStar />
             <span>{nameLine}</span>
           </p>
         </div>
@@ -93,5 +91,24 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+function HeroStar() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className="mt-[0.06em] size-[0.72em] shrink-0 text-[#151515]"
+      aria-hidden
+    >
+      <path
+        fill="currentColor"
+        d="M15.15 2h1.7l1.05 11.1L29 14.15v1.7l-11.1 1.05L16.85 30h-1.7l-1.05-11.1L3 15.85v-1.7l11.1-1.05L15.15 2z"
+      />
+      <path
+        fill="currentColor"
+        d="m24.2 4.95 1.2 1.2-8.35 9.85 8.35 9.85-1.2 1.2-9.85-8.35-9.85 8.35-1.2-1.2 8.35-9.85-8.35-9.85 1.2-1.2 9.85 8.35z"
+      />
+    </svg>
   );
 }
